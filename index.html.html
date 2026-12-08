@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostadin Esports - Inscrição Oficial de Partidas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QRCode.js para geração real de QR Code Pix -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Google Fonts: Inter & Rajdhani para estética Gamer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07080c',
+                            900: '#0d0f17',
+                            800: '#151824',
+                            700: '#1e2334',
+                        },
+                        neon: {
+                            purple: '#9333ea',
+                            purpleLight: '#a855f7',
+                            green: '#10b981',
+                            greenBright: '#22c55e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Efeitos personalizados de brilho e rolagem suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        .neon-border-purple {
+            box-shadow: 0 0 18px rgba(147, 51, 234, 0.35);
+        }
+        .neon-border-green {
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(168, 85, 247, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Oculta barra de rolagem horizontal em carrosséis mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Suporte a área segura em celulares modernos */
+        .pb-safe {
+            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans min-h-screen bg-grid-pattern selection:bg-purple-600 selection:text-white pb-safe lg:pb-12">
+
+    <!-- Barra Superior Estilo App Mobile -->
+    <header class="border-b border-white/10 bg-dark-900/95 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-emerald-500 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-gamepad text-white text-lg"></i>
+                </div>
+                <div>
+                    <span id="app-title-display" class="font-display font-bold text-lg tracking-wider uppercase text-white block leading-none">Apostadin Esports</span>
+                    <span class="text-[11px] text-emerald-400 font-medium tracking-wide flex items-center gap-1 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Pix Direto • Vagas Abertas
+                    </span>
+                </div>
+            </div>
+
+            <!-- Botão para abrir o Painel da Dona do App (Admin) -->
+            <button id="btn-open-admin" type="button" class="text-xs font-semibold text-purple-300 hover:text-white transition-all flex items-center gap-1.5 py-2 px-3 rounded-xl bg-purple-600/15 hover:bg-purple-600/30 border border-purple-500/30 active:scale-95">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Dona do App</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-5xl mx-auto px-4 pt-5 pb-8 sm:py-8">
+
+        <!-- Hero Compacto Mobile-First -->
+        <section class="text-center mb-6 sm:mb-8">
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mb-1.5">
+                Apostadin <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-emerald-400">Esports</span>
+            </h1>
+            <p class="text-gray-400 text-xs sm:text-sm max-w-lg mx-auto">
+                Escolha o modo, dia e horário. Pague via Pix direto na conta oficial Apostadin Esports e envie seu comprovante.
+            </p>
+        </section>
+
+        <!-- Tabela Compacta de Premiações (Acordeão no Mobile / Aberta no Desktop) -->
+        <section class="mb-6">
+            <details class="group bg-dark-900/90 border border-white/10 rounded-2xl overflow-hidden shadow-lg" open>
+                <summary class="px-4 py-3 bg-gradient-to-r from-purple-900/35 to-dark-800 cursor-pointer list-none flex items-center justify-between select-none">
+                    <span class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-white flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                        Valores & Premiações via PIX
+                    </span>
+                    <span class="text-xs text-purple-300 flex items-center gap-1">
+                        <span class="group-open:hidden">Ver tabela</span>
+                        <span class="hidden group-open:inline">Ocultar</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180"></i>
+                    </span>
+                </summary>
+                <div class="overflow-x-auto border-t border-white/10">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-[11px] uppercase text-gray-400 bg-dark-800/50">
+                                <th class="py-2.5 px-4 font-semibold">Modo</th>
+                                <th class="py-2.5 px-4 font-semibold">Inscrição</th>
+                                <th class="py-2.5 px-4 font-semibold text-emerald-400">1º Lugar</th>
+                                <th class="py-2.5 px-4 font-semibold text-purple-300">2º Lugar</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-xs sm:text-sm">
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-white"><i class="fa-solid fa-user text-purple-400 mr-1.5"></i>Solo</td>
+                                <td class="py-2.5 px-4 font-semibold text-gray-200">R$ 2,00</td>
+                                <td class="py-2.5 px-4 font-bold text-emerald-400">R$ 40,00</td>
+                                <td class="py-2.5 px-4 font-semibold text-purple-300">R$ 15,00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-white"><i class="fa-solid fa-user-group text-purple-400 mr-1.5"></i>Duo</td>
+                                <td class="py-2.5 px-4 font-semibold text-gray-200">R$ 4,00</td>
+                                <td class="py-2.5 px-4 font-bold text-emerald-400">R$ 40,00</td>
+                                <td class="py-2.5 px-4 font-semibold text-purple-300">R$ 15,00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold text-white"><i class="fa-solid fa-users text-purple-400 mr-1.5"></i>Squad</td>
+                                <td class="py-2.5 px-4 font-semibold text-gray-200">R$ 6,00</td>
+                                <td class="py-2.5 px-4 font-bold text-emerald-400">R$ 50,00</td>
+                                <td class="py-2.5 px-4 text-gray-500">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <!-- Layout Principal: Etapas no Celular + Resumo Lateral no Desktop -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Coluna de Seleção -->
+            <div class="lg:col-span-7 space-y-5">
+
+                <!-- PASSO 1: Modalidade -->
+                <section class="bg-dark-900 border border-white/10 rounded-2xl p-4 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                        <span class="w-6 h-6 rounded-lg bg-purple-600 text-white font-display font-bold flex items-center justify-center text-xs">1</span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">Escolha a Modalidade</h3>
+                    </div>
+
+                    <div id="modality-cards" class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                        <!-- Card Solo -->
+                        <button type="button" data-modality="Solo" class="modality-btn text-left p-3 sm:p-4 rounded-2xl border-2 border-white/10 bg-dark-800/80 hover:border-purple-500/60 transition-all relative focus:outline-none active:scale-[0.98]">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <span class="check-badge hidden text-emerald-400 text-base">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </span>
+                            </div>
+                            <div class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-tight">Solo</div>
+                            <div class="text-emerald-400 font-extrabold text-base sm:text-lg">R$ 2,00</div>
+                            <div class="mt-2 pt-2 border-t border-white/10 text-[11px] text-gray-400 space-y-0.5">
+                                <p>1º: <span class="text-white font-semibold">R$ 40</span></p>
+                                <p>2º: <span class="text-white font-semibold">R$ 15</span></p>
+                            </div>
+                        </button>
+
+                        <!-- Card Duo -->
+                        <button type="button" data-modality="Duo" class="modality-btn text-left p-3 sm:p-4 rounded-2xl border-2 border-white/10 bg-dark-800/80 hover:border-purple-500/60 transition-all relative focus:outline-none active:scale-[0.98]">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-user-group"></i>
+                                </span>
+                                <span class="check-badge hidden text-emerald-400 text-base">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </span>
+                            </div>
+                            <div class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-tight">Duo</div>
+                            <div class="text-emerald-400 font-extrabold text-base sm:text-lg">R$ 4,00</div>
+                            <div class="mt-2 pt-2 border-t border-white/10 text-[11px] text-gray-400 space-y-0.5">
+                                <p>1º: <span class="text-white font-semibold">R$ 40</span></p>
+                                <p>2º: <span class="text-white font-semibold">R$ 15</span></p>
+                            </div>
+                        </button>
+
+                        <!-- Card Squad -->
+                        <button type="button" data-modality="Squad" class="modality-btn text-left p-3 sm:p-4 rounded-2xl border-2 border-white/10 bg-dark-800/80 hover:border-purple-500/60 transition-all relative focus:outline-none active:scale-[0.98]">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-users"></i>
+                                </span>
+                                <span class="check-badge hidden text-emerald-400 text-base">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </span>
+                            </div>
+                            <div class="font-display font-bold text-lg sm:text-xl text-white uppercase leading-tight">Squad</div>
+                            <div class="text-emerald-400 font-extrabold text-base sm:text-lg">R$ 6,00</div>
+                            <div class="mt-2 pt-2 border-t border-white/10 text-[11px] text-gray-400 space-y-0.5">
+                                <p>1º: <span class="text-white font-semibold">R$ 50</span></p>
+                                <p class="text-gray-500">Exclusivo 1º</p>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- PASSO 2: Dia da Semana -->
+                <section class="bg-dark-900 border border-white/10 rounded-2xl p-4 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                        <span class="w-6 h-6 rounded-lg bg-purple-600 text-white font-display font-bold flex items-center justify-center text-xs">2</span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">Selecione o Dia</h3>
+                    </div>
+
+                    <div id="day-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" data-day="Quinta-feira" class="day-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-800 text-xs sm:text-sm font-semibold text-gray-300 hover:border-purple-500/60 hover:text-white transition-all active:scale-95">
+                            Quinta-feira
+                        </button>
+                        <button type="button" data-day="Sexta-feira" class="day-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-800 text-xs sm:text-sm font-semibold text-gray-300 hover:border-purple-500/60 hover:text-white transition-all active:scale-95">
+                            Sexta-feira
+                        </button>
+                        <button type="button" data-day="Sábado" class="day-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-800 text-xs sm:text-sm font-semibold text-gray-300 hover:border-purple-500/60 hover:text-white transition-all active:scale-95">
+                            Sábado
+                        </button>
+                        <button type="button" data-day="Domingo" class="day-btn py-3 px-3 rounded-xl border border-white/10 bg-dark-800 text-xs sm:text-sm font-semibold text-gray-300 hover:border-purple-500/60 hover:text-white transition-all active:scale-95">
+                            Domingo
+                        </button>
+                    </div>
+                </section>
+
+                <!-- PASSO 3: Horário -->
+                <section class="bg-dark-900 border border-white/10 rounded-2xl p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-lg bg-purple-600 text-white font-display font-bold flex items-center justify-center text-xs">3</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">Escolha o Horário</h3>
+                        </div>
+                        <span class="text-[11px] text-gray-400">Brasília</span>
+                    </div>
+
+                    <div id="time-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                        <!-- Horários inseridos via JavaScript -->
+                    </div>
+                </section>
+
+                <!-- PASSO 4: Identificação do Jogador -->
+                <section class="bg-dark-900 border border-white/10 rounded-2xl p-4 sm:p-6">
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                        <span class="w-6 h-6 rounded-lg bg-purple-600 text-white font-display font-bold flex items-center justify-center text-xs">4</span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white">Seu Nome ou Nick</h3>
+                    </div>
+
+                    <div>
+                        <label for="player-nick" class="block text-xs font-medium text-gray-400 mb-2">
+                            Identificação do Jogador / Líder da Equipe <span class="text-emerald-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
+                                <i class="fa-solid fa-headset"></i>
+                            </span>
+                            <input type="text" id="player-nick" placeholder="Ex: ProPlayer_BR ou Nome da Line" class="w-full bg-dark-800 border border-white/15 rounded-xl pl-10 pr-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Alerta de Validação Inline -->
+                <div id="validation-box" class="hidden p-3.5 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs sm:text-sm flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-exclamation mt-0.5 text-red-400"></i>
+                    <span id="validation-text">Preencha todos os campos para continuar.</span>
+                </div>
+
+            </div>
+
+            <!-- Coluna da Direita (Desktop): Resumo Completo -->
+            <div class="hidden lg:block lg:col-span-5 lg:sticky lg:top-20">
+                <div class="bg-dark-900 border-2 border-purple-500/30 rounded-2xl p-6 shadow-2xl neon-border-purple">
+                    <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                        <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-purple-400"></i>
+                            Resumo do Pedido
+                        </h3>
+                        <span id="status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            Pendente
+                        </span>
+                    </div>
+
+                    <div class="py-5 space-y-3.5 text-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Modalidade:</span>
+                            <span id="summary-modality" class="font-bold text-white">Não selecionada</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Dia da Semana:</span>
+                            <span id="summary-day" class="font-bold text-white">Não selecionado</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Horário:</span>
+                            <span id="summary-time" class="font-bold text-white">Não selecionado</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Jogador / Líder:</span>
+                            <span id="summary-nick" class="font-bold text-white truncate max-w-[180px]">—</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
+                            <span class="text-gray-400">Premiação em jogo:</span>
+                            <span id="summary-prize" class="font-semibold text-purple-300 text-right">—</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-dark-800 rounded-xl p-4 mb-5 border border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-gray-400 block">Total a Pagar</span>
+                            <span class="text-[11px] text-emerald-400">Pix Direto na Conta</span>
+                        </div>
+                        <span id="summary-total" class="font-display font-extrabold text-3xl text-emerald-400">
+                            R$ 0,00
+                        </span>
+                    </div>
+
+                    <button id="btn-pay-desktop" type="button" class="w-full py-4 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-bold text-base shadow-lg neon-border-green transition-all flex items-center justify-center gap-2.5 active:scale-[0.99]">
+                        <i class="fa-brands fa-pix text-xl"></i>
+                        Ir para Pagamento Pix
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- BARRA FIXA INFERIOR PARA CELULAR (Estilo App Nativo) -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-dark-900/95 backdrop-blur-lg border-t border-white/15 px-4 py-3 shadow-[0_-10px_25px_rgba(0,0,0,0.6)]">
+        <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <div class="text-[11px] text-gray-400 truncate" id="mobile-bar-details">
+                    Escolha modo, dia e horário
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="text-xs text-gray-400">Total:</span>
+                    <span id="mobile-bar-total" class="font-display font-extrabold text-2xl text-emerald-400 leading-none">R$ 0,00</span>
+                </div>
+            </div>
+            <button id="btn-pay-mobile" type="button" class="py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-bold text-sm shadow-lg neon-border-green transition-all flex items-center gap-2 shrink-0 active:scale-95">
+                <i class="fa-brands fa-pix text-lg"></i>
+                <span>Pagar Inscrição</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL / GAVETA DE PAGAMENTO PIX DIRETO + COMPROVANTE WHATSAPP         -->
+    <!-- ===================================================================== -->
+    <div id="payment-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-dark-900 border-t sm:border border-purple-500/40 rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl animate-fade-in">
+            <!-- Cabeçalho do Modal -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-brands fa-pix text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg uppercase text-white leading-none">Pagamento da Inscrição</h3>
+                        <span class="text-[11px] text-gray-400">Transferência direta para a conta oficial</span>
+                    </div>
+                </div>
+                <button id="btn-close-payment" type="button" class="w-8 h-8 rounded-xl bg-dark-800 text-gray-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Resumo Rápido do Pedido -->
+            <div class="mt-4 bg-dark-800/90 border border-white/10 rounded-2xl p-3.5 text-xs space-y-1.5">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Partida:</span>
+                    <span id="modal-match-info" class="font-bold text-white">Solo • Quinta • 18:00</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Jogador / Líder:</span>
+                    <span id="modal-player-info" class="font-semibold text-purple-300">Player</span>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-white/10 items-center">
+                    <span class="text-gray-300 font-semibold">Valor Exato:</span>
+                    <span id="modal-price-info" class="font-display font-extrabold text-xl text-emerald-400">R$ 2,00</span>
+                </div>
+            </div>
+
+            <!-- Área do PIX (Quando a Dona do App já configurou a chave) -->
+            <div id="pix-configured-area" class="mt-4 space-y-4">
+                <!-- Dados do Recebedor -->
+                <div class="bg-purple-950/25 border border-purple-500/30 rounded-2xl p-3 text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-400">Plataforma:</span>
+                        <span id="modal-platform-name" class="font-bold text-purple-300">Apostadin Esports</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-400">Recebedor:</span>
+                        <span id="modal-receiver-name" class="font-bold text-white">—</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-400">Instituição / Banco:</span>
+                        <span id="modal-receiver-bank" class="font-semibold text-purple-300">—</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-400">Chave Pix:</span>
+                        <span id="modal-receiver-key" class="font-mono text-[11px] text-emerald-300 truncate max-w-[190px]">—</span>
+                    </div>
+                </div>
+
+                <!-- QR Code Pix -->
+                <div class="flex flex-col items-center justify-center bg-white p-3.5 rounded-2xl w-fit mx-auto shadow-lg">
+                    <div id="pix-qrcode-container"></div>
+                </div>
+
+                <!-- Código Pix Copia e Cola -->
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5 text-center">
+                        Pix Copia e Cola (Valor já incluso)
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="pix-payload-input" readonly class="w-full bg-dark-800 border border-white/15 rounded-xl px-3 py-2.5 text-xs font-mono text-gray-300 focus:outline-none">
+                        <button id="btn-copy-pix" type="button" class="py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shrink-0 flex items-center gap-1.5 transition-all active:scale-95">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão Opcional de Link de Checkout Externo (Mercado Pago, InfinitePay, PagBank, etc.) -->
+                <a id="btn-external-checkout" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Pagar via Link / Cartão</span>
+                </a>
+            </div>
+
+            <!-- Aviso caso a Dona do App ainda não tenha cadastrado a Chave Pix -->
+            <div id="pix-unconfigured-area" class="hidden mt-4 p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs space-y-2">
+                <p class="font-bold flex items-center gap-1.5 text-amber-300">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Chave Pix ainda não configurada neste link
+                </p>
+                <p>Envie sua inscrição pelo WhatsApp abaixo para solicitar a chave Pix diretamente à organizadora.</p>
+            </div>
+
+            <!-- Botão Principal: Enviar Comprovante no WhatsApp -->
+            <div class="mt-5 pt-4 border-t border-white/10 space-y-2.5">
+                <button id="btn-send-whatsapp" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-bold text-sm shadow-lg neon-border-green transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Enviar Comprovante no WhatsApp</span>
+                </button>
+                <button id="btn-copy-summary-modal" type="button" class="w-full py-2.5 px-4 rounded-xl bg-dark-800 hover:bg-dark-700 border border-white/10 text-gray-300 font-semibold text-xs transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-file-lines text-purple-400"></i>
+                    <span>Copiar Apenas o Resumo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ADMINISTRATIVO: PAINEL DA DONA DO APP (CONFIGURAR BANCO & PIX)  -->
+    <!-- ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-dark-900 border-t sm:border border-purple-500/40 rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg uppercase text-white leading-none">Painel da Dona do App</h3>
+                        <span class="text-[11px] text-gray-400">Configure sua conta para receber direto</span>
+                    </div>
+                </div>
+                <button id="btn-close-admin" type="button" class="w-8 h-8 rounded-xl bg-dark-800 text-gray-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tela de Bloqueio por PIN (exibida se já houver PIN configurado) -->
+            <div id="admin-pin-screen" class="hidden py-6 space-y-4">
+                <div class="text-center space-y-1">
+                    <i class="fa-solid fa-lock text-2xl text-purple-400 mb-1"></i>
+                    <h4 class="font-bold text-white text-base">Acesso Restrito à Administradora</h4>
+                    <p class="text-xs text-gray-400">Digite seu PIN de 4 dígitos para editar os dados bancários.</p>
+                </div>
+                <div class="max-w-[220px] mx-auto space-y-3">
+                    <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] font-bold text-xl bg-dark-800 border border-white/15 rounded-xl py-3 text-white focus:outline-none focus:border-purple-500">
+                    <p id="admin-pin-error" class="hidden text-center text-xs text-red-400">PIN incorreto. Tente novamente.</p>
+                    <button id="btn-unlock-admin" type="button" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm">
+                        Desbloquear Painel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulário de Configuração Bancária e Links -->
+            <div id="admin-form-screen" class="mt-4 space-y-4 text-xs sm:text-sm">
+                <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-200">
+                    <i class="fa-solid fa-circle-info text-emerald-400 mr-1"></i>
+                    Os pagamentos Pix caem <strong>100% direto na sua chave cadastrada</strong>, sem intermediários ou taxas extras.
+                </div>
+
+                <!-- Nome do Torneio / App -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Nome do Seu Torneio / App</label>
+                    <input type="text" id="cfg-app-name" placeholder="Ex: Apostadin Esports" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                </div>
+
+                <!-- Dados Bancários / PIX -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Seu Banco / Instituição</label>
+                        <input type="text" id="cfg-bank-name" placeholder="Ex: Next, Nubank, Inter..." class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Nome Completo do Titular *</label>
+                        <input type="text" id="cfg-holder-name" placeholder="Ex: Maria Silva" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Tipo da Chave Pix</label>
+                        <select id="cfg-pix-type" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                            <option value="cpf">CPF</option>
+                            <option value="phone">Celular</option>
+                            <option value="email">E-mail</option>
+                            <option value="random">Chave Aleatória</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Sua Chave Pix *</label>
+                        <input type="text" id="cfg-pix-key" placeholder="Digite sua chave Pix exata" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                    </div>
+                </div>
+
+                <!-- WhatsApp de Recebimento -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Seu WhatsApp (com DDD) *</label>
+                    <input type="tel" id="cfg-whatsapp" placeholder="Ex: 11999999999" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                </div>
+
+                <!-- Links de Checkout Opcionais (Mercado Pago, InfinitePay, PagBank) -->
+                <details class="bg-dark-800/70 border border-white/10 rounded-xl p-3">
+                    <summary class="cursor-pointer text-xs font-semibold text-purple-300 flex items-center justify-between">
+                        <span>Links de Checkout / Cartão (Opcional)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </summary>
+                    <div class="mt-3 space-y-2.5 text-xs">
+                        <p class="text-gray-400">Se quiser aceitar cartão via Mercado Pago, InfinitePay ou PagBank, cole seus links abaixo:</p>
+                        <div>
+                            <label class="text-gray-400 block mb-1">Link Solo (R$ 2,00)</label>
+                            <input type="url" id="cfg-link-solo" placeholder="https://..." class="w-full bg-dark-900 border border-white/10 rounded-lg px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="text-gray-400 block mb-1">Link Duo (R$ 4,00)</label>
+                            <input type="url" id="cfg-link-duo" placeholder="https://..." class="w-full bg-dark-900 border border-white/10 rounded-lg px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="text-gray-400 block mb-1">Link Squad (R$ 6,00)</label>
+                            <input type="url" id="cfg-link-squad" placeholder="https://..." class="w-full bg-dark-900 border border-white/10 rounded-lg px-3 py-2 text-white">
+                        </div>
+                    </div>
+                </details>
+
+                <!-- PIN de Segurança -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Senha PIN deste Painel (Opcional)</label>
+                    <input type="password" id="cfg-admin-pin" maxlength="6" inputmode="numeric" placeholder="Crie um PIN (ex: 1234) para proteger" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+                </div>
+
+                <!-- Botões de Salvar e Copiar Link para Compradores -->
+                <div class="pt-2 space-y-2.5">
+                    <button id="btn-save-admin" type="button" class="w-full py-3.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Salvar Configurações da Minha Conta
+                    </button>
+
+                    <button id="btn-share-app-link" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        Copiar Link Pronto para Enviar aos Jogadores
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação Toast Flutuante -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none w-[90%] max-w-sm">
+        <div class="bg-dark-800 border border-emerald-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-center gap-2.5 text-xs sm:text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Ação concluída!</span>
+        </div>
+    </div>
+
+    <script>
+        // Dados oficiais das modalidades, valores numéricos e premiações
+        const MODALITIES_DATA = {
+            'Solo': {
+                price: 'R$ 2,00',
+                amount: '2.00',
+                prizeSummary: '1º: R$ 40,00 | 2º: R$ 15,00'
+            },
+            'Duo': {
+                price: 'R$ 4,00',
+                amount: '4.00',
+                prizeSummary: '1º: R$ 40,00 | 2º: R$ 15,00'
+            },
+            'Squad': {
+                price: 'R$ 6,00',
+                amount: '6.00',
+                prizeSummary: '1º Lugar: R$ 50,00'
+            }
+        };
+
+        // Lista exata de horários disponíveis
+        const AVAILABLE_TIMES = [
+            '15:30', '16:00', '16:30', '17:00', '17:30',
+            '18:00', '18:30', '19:00', '19:30', '20:00',
+            '20:30', '21:00', '21:30', '22:00'
+        ];
+
+        // Estado da inscrição do comprador
+        const orderState = {
+            modality: null,
+            day: null,
+            time: null,
+            nick: ''
+        };
+
+        // Configurações da Dona do App
+        let ownerConfig = {
+            appName: 'Apostadin Esports',
+            bankName: '',
+            holderName: '',
+            pixType: 'cpf',
+            pixKey: '',
+            whatsapp: '',
+            linkSolo: '',
+            linkDuo: '',
+            linkSquad: '',
+            adminPin: ''
+        };
+
+        // Referências DOM
+        const timeGridEl = document.getElementById('time-grid');
+        const modalityBtns = document.querySelectorAll('.modality-btn');
+        const dayBtns = document.querySelectorAll('.day-btn');
+        const nickInput = document.getElementById('player-nick');
+        const validationBox = document.getElementById('validation-box');
+        const validationText = document.getElementById('validation-text');
+
+        // Inicialização
+        function init() {
+            renderTimeButtons();
+            loadOwnerConfig();
+            applyOwnerBranding();
+            setupEventListeners();
+        }
+
+        // Renderiza grade de horários
+        function renderTimeButtons() {
+            timeGridEl.innerHTML = '';
+            AVAILABLE_TIMES.forEach(time => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.time = time;
+                btn.className = 'time-btn py-2.5 px-2 rounded-xl border border-white/10 bg-dark-800 text-xs sm:text-sm font-semibold text-gray-300 hover:border-purple-500/60 hover:text-white transition-all active:scale-95';
+                btn.textContent = time;
+                btn.addEventListener('click', () => selectTime(time));
+                timeGridEl.appendChild(btn);
+            });
+        }
+
+        // Carrega configurações do localStorage ou dos parâmetros da URL (?cfg=...)
+        function loadOwnerConfig() {
+            try {
+                const saved = localStorage.getItem('apostadin_owner_config_v1');
+                if (saved) {
+                    ownerConfig = { ...ownerConfig, ...JSON.parse(saved) };
+                }
+
+                // Se o link compartilhado tiver configurações codificadas na URL, aplica automaticamente
+                const urlParams = new URLSearchParams(window.location.search);
+                const encodedCfg = urlParams.get('cfg');
+                if (encodedCfg) {
+                    const decodedJson = decodeURIComponent(escape(atob(encodedCfg)));
+                    const urlConfig = JSON.parse(decodedJson);
+                    ownerConfig = { ...ownerConfig, ...urlConfig };
+                }
+            } catch (e) {
+                console.warn('Erro ao carregar configurações:', e);
+            }
+        }
+
+        function applyOwnerBranding() {
+            const titleEl = document.getElementById('app-title-display');
+            const brandName = ownerConfig.appName || 'Apostadin Esports';
+            if (titleEl) {
+                titleEl.textContent = brandName;
+            }
+            document.title = `${brandName} - Inscrição Oficial de Partidas`;
+        }
+
+        // Eventos
+        function setupEventListeners() {
+            modalityBtns.forEach(btn => {
+                btn.addEventListener('click', () => selectModality(btn.dataset.modality));
+            });
+
+            dayBtns.forEach(btn => {
+                btn.addEventListener('click', () => selectDay(btn.dataset.day));
+            });
+
+            nickInput.addEventListener('input', (e) => {
+                orderState.nick = e.target.value.trim();
+                hideValidation();
+                updateSummary();
+            });
+
+            // Botões de Finalizar Pagamento (Mobile e Desktop)
+            document.getElementById('btn-pay-mobile').addEventListener('click', openPaymentModal);
+            document.getElementById('btn-pay-desktop').addEventListener('click', openPaymentModal);
+            document.getElementById('btn-close-payment').addEventListener('click', () => {
+                document.getElementById('payment-modal').classList.add('hidden');
+            });
+
+            // Ações dentro do Modal de Pagamento
+            document.getElementById('btn-copy-pix').addEventListener('click', () => {
+                const pixCode = document.getElementById('pix-payload-input').value;
+                copyToClipboard(pixCode, 'Código Pix Copia e Cola copiado!');
+            });
+
+            document.getElementById('btn-send-whatsapp').addEventListener('click', handleWhatsAppSend);
+            document.getElementById('btn-copy-summary-modal').addEventListener('click', () => {
+                copyToClipboard(buildFormattedMessage(), 'Resumo da inscrição copiado!');
+            });
+
+            // Painel da Dona do App (Admin)
+            document.getElementById('btn-open-admin').addEventListener('click', openAdminModal);
+            document.getElementById('btn-close-admin').addEventListener('click', () => {
+                document.getElementById('admin-modal').classList.add('hidden');
+            });
+            document.getElementById('btn-unlock-admin').addEventListener('click', verifyAdminPin);
+            document.getElementById('btn-save-admin').addEventListener('click', saveAdminConfig);
+            document.getElementById('btn-share-app-link').addEventListener('click', copyShareableAppLink);
+        }
+
+        // Seleção de Modalidade
+        function selectModality(modality) {
+            orderState.modality = modality;
+            hideValidation();
+
+            modalityBtns.forEach(btn => {
+                const isSelected = btn.dataset.modality === modality;
+                const badge = btn.querySelector('.check-badge');
+                if (isSelected) {
+                    btn.classList.remove('border-white/10', 'bg-dark-800/80');
+                    btn.classList.add('border-purple-500', 'bg-purple-950/35', 'neon-border-purple');
+                    badge.classList.remove('hidden');
+                } else {
+                    btn.classList.add('border-white/10', 'bg-dark-800/80');
+                    btn.classList.remove('border-purple-500', 'bg-purple-950/35', 'neon-border-purple');
+                    badge.classList.add('hidden');
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Seleção de Dia
+        function selectDay(day) {
+            orderState.day = day;
+            hideValidation();
+
+            dayBtns.forEach(btn => {
+                const isSelected = btn.dataset.day === day;
+                if (isSelected) {
+                    btn.classList.remove('border-white/10', 'bg-dark-800', 'text-gray-300');
+                    btn.classList.add('border-purple-500', 'bg-purple-600', 'text-white', 'shadow-lg');
+                } else {
+                    btn.classList.add('border-white/10', 'bg-dark-800', 'text-gray-300');
+                    btn.classList.remove('border-purple-500', 'bg-purple-600', 'text-white', 'shadow-lg');
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Seleção de Horário
+        function selectTime(time) {
+            orderState.time = time;
+            hideValidation();
+
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                const isSelected = btn.dataset.time === time;
+                if (isSelected) {
+                    btn.classList.remove('border-white/10', 'bg-dark-800', 'text-gray-300');
+                    btn.classList.add('border-emerald-400', 'bg-emerald-600', 'text-white', 'shadow-md');
+                } else {
+                    btn.classList.add('border-white/10', 'bg-dark-800', 'text-gray-300');
+                    btn.classList.remove('border-emerald-400', 'bg-emerald-600', 'text-white', 'shadow-md');
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Atualiza barra mobile e card desktop
+        function updateSummary() {
+            const info = orderState.modality ? MODALITIES_DATA[orderState.modality] : null;
+            const priceText = info ? info.price : 'R$ 0,00';
+
+            // Mobile bottom bar
+            document.getElementById('mobile-bar-total').textContent = priceText;
+            const parts = [];
+            if (orderState.modality) parts.push(orderState.modality);
+            if (orderState.day) parts.push(orderState.day.split('-')[0]);
+            if (orderState.time) parts.push(orderState.time);
+            document.getElementById('mobile-bar-details').textContent = parts.length > 0
+                ? parts.join(' • ')
+                : 'Escolha modo, dia e horário';
+
+            // Desktop sidebar
+            document.getElementById('summary-modality').textContent = orderState.modality || 'Não selecionada';
+            document.getElementById('summary-day').textContent = orderState.day || 'Não selecionado';
+            document.getElementById('summary-time').textContent = orderState.time || 'Não selecionado';
+            document.getElementById('summary-nick').textContent = orderState.nick || '—';
+            document.getElementById('summary-prize').textContent = info ? info.prizeSummary : '—';
+            document.getElementById('summary-total').textContent = priceText;
+
+            const statusBadge = document.getElementById('status-badge');
+            const isComplete = orderState.modality && orderState.day && orderState.time && orderState.nick.length > 0;
+            if (isComplete) {
+                statusBadge.textContent = 'Pronto';
+                statusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            } else {
+                statusBadge.textContent = 'Pendente';
+                statusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+            }
+        }
+
+        function validateForm() {
+            if (!orderState.modality) {
+                showValidation('Selecione uma modalidade (Solo, Duo ou Squad).');
+                return false;
+            }
+            if (!orderState.day) {
+                showValidation('Selecione o dia da semana para a partida.');
+                return false;
+            }
+            if (!orderState.time) {
+                showValidation('Escolha um horário na grade.');
+                return false;
+            }
+            if (!orderState.nick) {
+                showValidation('Digite o seu Nome ou Nick para identificar a inscrição.');
+                nickInput.focus();
+                return false;
+            }
+            return true;
+        }
+
+        function showValidation(msg) {
+            validationText.textContent = msg;
+            validationBox.classList.remove('hidden');
+            validationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideValidation() {
+            validationBox.classList.add('hidden');
+        }
+
+        // =========================================================================
+        // GERADOR OFICIAL DE PIX COPIA E COLA (PADRÃO EMV / BANCO CENTRAL DO BRASIL)
+        // =========================================================================
+        function formatEMVField(id, value) {
+            const len = String(value.length).padStart(2, '0');
+            return `${id}${len}${value}`;
+        }
+
+        function normalizePixKey(key, type) {
+            const trimmed = key.trim();
+            if (type === 'cpf') {
+                return trimmed.replace(/\D/g, '');
+            }
+            if (type === 'phone') {
+                const digits = trimmed.replace(/\D/g, '');
+                return digits.startsWith('55') ? `+${digits}` : `+55${digits}`;
+            }
+            return trimmed;
+        }
+
+        function sanitizePixText(text, maxLen) {
+            return text
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9 ]/g, '')
+                .trim()
+                .substring(0, maxLen) || 'TORNEIO';
+        }
+
+        function computeCRC16(payload) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < payload.length; i++) {
+                crc ^= payload.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    if ((crc & 0x8000) !== 0) {
+                        crc = (crc << 1) ^ 0x1021;
+                    } else {
+                        crc <<= 1;
+                    }
+                }
+            }
+            return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function generatePixPayload({ pixKey, pixType, holderName, amount, txid }) {
+            const cleanKey = normalizePixKey(pixKey, pixType);
+            const cleanName = sanitizePixText(holderName || 'APOSTADIN ESPORTS', 25);
+            const cleanCity = 'SAO PAULO';
+            const cleanTxid = sanitizePixText(txid || 'APOSTADIN', 20).replace(/\s+/g, '');
+
+            const gui = formatEMVField('00', 'br.gov.bcb.pix');
+            const keyField = formatEMVField('01', cleanKey);
+            const merchantAccountInfo = formatEMVField('26', gui + keyField);
+
+            const payloadFormat = formatEMVField('00', '01');
+            const merchantCategory = formatEMVField('52', '0000');
+            const transactionCurrency = formatEMVField('53', '986'); // BRL
+            const transactionAmount = formatEMVField('54', amount);
+            const countryCode = formatEMVField('58', 'BR');
+            const merchantName = formatEMVField('59', cleanName);
+            const merchantCity = formatEMVField('60', cleanCity);
+            const additionalData = formatEMVField('62', formatEMVField('05', cleanTxid));
+
+            const unsignedPayload =
+                payloadFormat +
+                merchantAccountInfo +
+                merchantCategory +
+                transactionCurrency +
+                transactionAmount +
+                countryCode +
+                merchantName +
+                merchantCity +
+                additionalData +
+                '6304';
+
+            const crc = computeCRC16(unsignedPayload);
+            return unsignedPayload + crc;
+        }
+
+        // Abre Modal de Pagamento Pix
+        function openPaymentModal() {
+            if (!validateForm()) return;
+
+            const info = MODALITIES_DATA[orderState.modality];
+            document.getElementById('modal-match-info').textContent = `${orderState.modality} • ${orderState.day} • ${orderState.time}`;
+            document.getElementById('modal-player-info').textContent = orderState.nick;
+            document.getElementById('modal-price-info').textContent = info.price;
+
+            const configuredArea = document.getElementById('pix-configured-area');
+            const unconfiguredArea = document.getElementById('pix-unconfigured-area');
+            const extBtn = document.getElementById('btn-external-checkout');
+
+            // Verifica se existe link de checkout externo para a modalidade
+            let externalUrl = '';
+            if (orderState.modality === 'Solo') externalUrl = ownerConfig.linkSolo;
+            if (orderState.modality === 'Duo') externalUrl = ownerConfig.linkDuo;
+            if (orderState.modality === 'Squad') externalUrl = ownerConfig.linkSquad;
+
+            if (externalUrl && externalUrl.startsWith('http')) {
+                extBtn.href = externalUrl;
+                extBtn.classList.remove('hidden');
+            } else {
+                extBtn.classList.add('hidden');
+            }
+
+            if (ownerConfig.pixKey && ownerConfig.pixKey.trim() !== '') {
+                configuredArea.classList.remove('hidden');
+                unconfiguredArea.classList.add('hidden');
+
+                document.getElementById('modal-platform-name').textContent = ownerConfig.appName || 'Apostadin Esports';
+                document.getElementById('modal-receiver-name').textContent = ownerConfig.holderName || 'Apostadin Esports';
+                document.getElementById('modal-receiver-bank').textContent = ownerConfig.bankName || 'Conta Pix';
+                document.getElementById('modal-receiver-key').textContent = ownerConfig.pixKey;
+
+                const txid = `${orderState.modality}${orderState.time.replace(':', '')}`;
+                const emvPayload = generatePixPayload({
+                    pixKey: ownerConfig.pixKey,
+                    pixType: ownerConfig.pixType,
+                    holderName: ownerConfig.holderName,
+                    amount: info.amount,
+                    txid: txid
+                });
+
+                document.getElementById('pix-payload-input').value = emvPayload;
+
+                // Renderiza QR Code real
+                const qrContainer = document.getElementById('pix-qrcode-container');
+                qrContainer.innerHTML = '';
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(qrContainer, {
+                        text: emvPayload,
+                        width: 170,
+                        height: 170,
+                        colorDark: '#0d0f17',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            } else {
+                configuredArea.classList.add('hidden');
+                unconfiguredArea.classList.remove('hidden');
+            }
+
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        // Mensagem formatada para WhatsApp
+        function buildFormattedMessage() {
+            const info = MODALITIES_DATA[orderState.modality];
+            const brandName = (ownerConfig.appName || 'Apostadin Esports').toUpperCase();
+            return [
+                `🎮 *INSCRIÇÃO - ${brandName}*`,
+                '',
+                `🏆 *Modalidade:* ${orderState.modality}`,
+                `📅 *Dia:* ${orderState.day}`,
+                `⏰ *Horário:* ${orderState.time}`,
+                `👤 *Jogador / Líder:* ${orderState.nick}`,
+                `💰 *Valor Pago:* ${info.price}`,
+                '',
+                'Segue meu comprovante Pix para confirmar a vaga na sala! ✅'
+            ].join('\n');
+        }
+
+        function handleWhatsAppSend() {
+            const message = buildFormattedMessage();
+            const encodedMessage = encodeURIComponent(message);
+
+            let phonePrefix = '';
+            if (ownerConfig.whatsapp) {
+                const digits = ownerConfig.whatsapp.replace(/\D/g, '');
+                if (digits) {
+                    phonePrefix = digits.startsWith('55') ? digits : `55${digits}`;
+                }
+            }
+
+            const whatsappUrl = `https://wa.me/${phonePrefix}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // =========================================================================
+        // PAINEL ADMINISTRATIVO DA DONA DO APP
+        // =========================================================================
+        function openAdminModal() {
+            const adminModal = document.getElementById('admin-modal');
+            const pinScreen = document.getElementById('admin-pin-screen');
+            const formScreen = document.getElementById('admin-form-screen');
+            const pinError = document.getElementById('admin-pin-error');
+
+            pinError.classList.add('hidden');
+            document.getElementById('admin-pin-input').value = '';
+
+            // Preenche campos atuais
+            document.getElementById('cfg-app-name').value = ownerConfig.appName || '';
+            document.getElementById('cfg-bank-name').value = ownerConfig.bankName || '';
+            document.getElementById('cfg-holder-name').value = ownerConfig.holderName || '';
+            document.getElementById('cfg-pix-type').value = ownerConfig.pixType || 'cpf';
+            document.getElementById('cfg-pix-key').value = ownerConfig.pixKey || '';
+            document.getElementById('cfg-whatsapp').value = ownerConfig.whatsapp || '';
+            document.getElementById('cfg-link-solo').value = ownerConfig.linkSolo || '';
+            document.getElementById('cfg-link-duo').value = ownerConfig.linkDuo || '';
+            document.getElementById('cfg-link-squad').value = ownerConfig.linkSquad || '';
+            document.getElementById('cfg-admin-pin').value = ownerConfig.adminPin || '';
+
+            if (ownerConfig.adminPin && ownerConfig.adminPin.trim() !== '') {
+                pinScreen.classList.remove('hidden');
+                formScreen.classList.add('hidden');
+            } else {
+                pinScreen.classList.add('hidden');
+                formScreen.classList.remove('hidden');
+            }
+
+            adminModal.classList.remove('hidden');
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === ownerConfig.adminPin) {
+                document.getElementById('admin-pin-screen').classList.add('hidden');
+                document.getElementById('admin-form-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        }
+
+        function saveAdminConfig() {
+            ownerConfig.appName = document.getElementById('cfg-app-name').value.trim() || 'Apostadin Esports';
+            ownerConfig.bankName = document.getElementById('cfg-bank-name').value.trim();
+            ownerConfig.holderName = document.getElementById('cfg-holder-name').value.trim();
+            ownerConfig.pixType = document.getElementById('cfg-pix-type').value;
+            ownerConfig.pixKey = document.getElementById('cfg-pix-key').value.trim();
+            ownerConfig.whatsapp = document.getElementById('cfg-whatsapp').value.replace(/\D/g, '');
+            ownerConfig.linkSolo = document.getElementById('cfg-link-solo').value.trim();
+            ownerConfig.linkDuo = document.getElementById('cfg-link-duo').value.trim();
+            ownerConfig.linkSquad = document.getElementById('cfg-link-squad').value.trim();
+            ownerConfig.adminPin = document.getElementById('cfg-admin-pin').value.trim();
+
+            try {
+                localStorage.setItem('apostadin_owner_config_v1', JSON.stringify(ownerConfig));
+            } catch (e) {
+                console.warn('Erro ao salvar no localStorage:', e);
+            }
+
+            applyOwnerBranding();
+            showToast('Dados bancários e Pix da Apostadin Esports salvos!');
+        }
+
+        // Gera um link com os dados públicos da Dona do App (sem o PIN) para enviar aos compradores
+        function copyShareableAppLink() {
+            saveAdminConfig();
+            const publicConfig = {
+                appName: ownerConfig.appName,
+                bankName: ownerConfig.bankName,
+                holderName: ownerConfig.holderName,
+                pixType: ownerConfig.pixType,
+                pixKey: ownerConfig.pixKey,
+                whatsapp: ownerConfig.whatsapp,
+                linkSolo: ownerConfig.linkSolo,
+                linkDuo: ownerConfig.linkDuo,
+                linkSquad: ownerConfig.linkSquad
+            };
+
+            const jsonStr = JSON.stringify(publicConfig);
+            const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?cfg=${encoded}`;
+
+            copyToClipboard(shareUrl, 'Link personalizado copiado! Envie aos jogadores.');
+        }
+
+        // Utilitário de cópia compatível com iFrames e celulares
+        function copyToClipboard(text, successMsg) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.');
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = text;
+            toast.classList.remove('-translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('-translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
